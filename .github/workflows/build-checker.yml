@@ -1,0 +1,30 @@
+name: Check build
+on:
+    pull_request:
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        permissions: # See https://help.github.com/en/actions/augmenting-the-toolchain/adding-permissions-to-github-actions-workflows
+          contents: read  # Needed to fetch code (actions/checkout)
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v3
+              with:
+                fetch-depth: 2
+
+            - name: Set up Ruby 2.7
+              uses: actions/setup-ruby@v1
+              with:
+                ruby-version: 2.7
+
+            - name: Install Bundler
+              run: gem install bundler
+
+            - name: Bundle install
+              run: bundle install
+
+            - name: Build with Jekyll
+              run: |
+                bundle exec jekyll build
