@@ -1,0 +1,4 @@
+upstream: https://github.com/electricbookworks/electric-book
+commit: 60295a3cf3b2b63d49ce0e111820b345a4b4e4f5
+license: GPL-3.0
+Unmodified snapshot except that .github/workflows was emptied and .github/dependabot.yml was removed (so Dependabot does not open PRs in the sandbox).
